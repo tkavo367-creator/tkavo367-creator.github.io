@@ -46,6 +46,10 @@
     background:var(--chip);color:var(--ink);cursor:pointer;font-family:inherit;
   }
   .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .sec{margin-top:26px}
+  .sec-head{display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+  .sec-head h2{font-size:17px;margin:0;letter-spacing:-.3px}
+  .sec-head span{font-size:12.5px;color:var(--sub)}
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
   @media (min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
   .card{
@@ -85,7 +89,7 @@
 
   <input class="search" id="q" type="search" placeholder="제품 이름으로 찾기 (예: 다리미)" autocomplete="off">
   <div class="chips" id="chips"></div>
-  <div class="grid" id="grid"></div>
+  <div id="grid"></div>
   <p class="empty" id="empty">찾는 제품이 없어요. 다른 말로 검색해 보세요.</p>
 
   <footer>
@@ -95,23 +99,38 @@
 </div>
 
 <script>
-/* ───────── 상품 목록: 새 상품은 맨 위에 추가 ─────────
-   date: 영상 올린 날 (최근 14일 안이면 NEW 표시) */
+/* ───────── 묶음 순서 (위에서부터 보이는 순서) ───────── */
+const SECTIONS = [
+  {cat:"겨울 준비",       desc:"추위 오기 전에 미리"},
+  {cat:"청소·정리",       desc:"허리 덜 숙이고, 덜 치우게"},
+  {cat:"옷 관리",         desc:"세탁소 안 가고 집에서"},
+  {cat:"생활 편의",       desc:"작은데 매일 쓰는 것"},
+  {cat:"패션·잡화",       desc:"명품 이야기에서 고른 데일리템"},
+  {cat:"선물하기 좋은 것", desc:"받는 사람이 좋아하는 것"},
+];
+
+/* ───────── 상품 목록: cat 은 위 묶음 이름 중 하나 ─────────
+   date: 영상 올린 날 (최근 14일 안이면 NEW 표시, 묶음 안에서 최신순) */
 const PRODUCTS = [
-  {name:"퀄팩 에센셜 레더 토트백", cat:"명품 이야기", hook:"버킨 편 · 반듯한 가죽 토트백이 필요하다면", img:"img/tote.jpg", url:"https://link.coupang.com/a/i8OmdaqL7c", date:"2026-12-02", tags:"에르메스 버킨 가방 토트백 가죽"},
-  {name:"프리미엄 가죽 벨트", cat:"명품 이야기", hook:"구찌 편 · 가죽의 멋을 가까이에서", img:"img/gucci-belt.jpg", url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01", tags:"구찌 벨트 가죽 남자"},
-  {name:"하드 캐리어", cat:"명품 이야기", hook:"루이비통 편 · 트렁크처럼 튼튼한 여행 가방", img:"img/carrier.jpg", url:"https://link.coupang.com/a/i52q08UQgu", date:"2026-11-30", tags:"루이비통 캐리어 여행 가방 트렁크"},
-  {name:"변색 없는 데일리 목걸이", cat:"명품 이야기", hook:"다이아 목걸이 편 · 왕비 목걸이 대신 매일 하는 하나", img:"img/necklace.jpg", url:"https://link.coupang.com/a/iUJyL4ruW4", date:"2026-11-24", tags:"목걸이 다이아 써지컬 네잎클로버"},
-  {name:"글렌캐런 위스키 전용잔 2개", cat:"명품 이야기", hook:"셰리캐스크 편 · 영상 속 위스키 제대로 즐기기", img:"img/whisky-glass.jpg", url:"https://link.coupang.com/a/iL4kCiSUi4", date:"2026-11-21", tags:"위스키 잔 글렌캐런 셰리캐스크 맥캘란"},
   {name:"접이식 파티션 히터", cat:"겨울 준비", hook:"책상 밑 시린 발, 세 방향에서 감싸 줘요", img:"img/partition-heater.jpg", url:"https://link.coupang.com/a/iXGB3zuUVw", date:"2026-11-25", tags:"히터 발난로 사무실 책상"},
-  {name:"무선 동작감지 센서등", cat:"생활", hook:"깜깜한 현관, 붙이면 알아서 켜져요", img:"img/sensor-light.jpg", url:"https://link.coupang.com/a/iXGzL5jm9I", date:"2026-11-25", tags:"센서등 현관 조명 무선 충전"},
   {name:"신발건조기", cat:"겨울 준비", hook:"젖은 운동화, 거꾸로 꽂아 말려요", img:"img/shoe-dryer.jpg", url:"https://link.coupang.com/a/iPNPQdqnkW", date:"2026-11-20", tags:"신발 운동화 건조 부츠"},
+
+  {name:"클린밀 원터치 밀대", cat:"청소·정리", hook:"집에 있는 걸레 그대로 붙여 써요", img:"img/mop.jpg", url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26", tags:"밀대 걸레 물걸레 청소포"},
+  {name:"투명 틈새막이 6P", cat:"청소·정리", hook:"소파·침대 밑으로 굴러가는 것 막아요", img:"img/gap-cover.jpg", url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22", tags:"틈새막이 소파 침대 가림막"},
+  {name:"릴와이어 수건걸이", cat:"청소·정리", hook:"당기면 쭉, 놓으면 쏙 감겨요", img:"img/reel-towel.jpg", url:"https://link.coupang.com/a/ip5pb9MWJg", date:"2026-11-05", tags:"수건걸이 주방 행주 욕실"},
+
   {name:"핸디 스팀다리미", cat:"옷 관리", hook:"다림판 없이 옷걸이에 건 채로 펴요", img:"img/steam-iron.jpg", url:"https://link.coupang.com/a/iBJisok2we", date:"2026-11-12", tags:"다리미 스팀 셔츠 구김"},
   {name:"충전식 보풀제거기", cat:"옷 관리", hook:"보풀 일어난 니트, 버리지 마세요", img:"img/lint-remover.jpg", url:"https://link.coupang.com/a/iwY2jRNDc4", date:"2026-11-09", tags:"보풀 니트 코트 제거기"},
-  {name:"릴와이어 수건걸이", cat:"주방·욕실", hook:"당기면 쭉, 놓으면 쏙 감겨요", img:"img/reel-towel.jpg", url:"https://link.coupang.com/a/ip5pb9MWJg", date:"2026-11-05", tags:"수건걸이 주방 행주 욕실"},
-  {name:"클린밀 원터치 밀대", cat:"청소", hook:"집에 있는 걸레 그대로 붙여 써요", img:"img/mop.jpg", url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26", tags:"밀대 걸레 물걸레 청소포"},
-  {name:"루노비전", cat:"건강", hook:"모니터 오래 보는 날 챙겨 먹는 것", img:"img/lunovision.jpg", url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23", tags:"루노비전 눈 영양"},
-  {name:"투명 틈새막이 6P", cat:"생활", hook:"소파·침대 밑으로 굴러가는 것 막아요", img:"img/gap-cover.jpg", url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22", tags:"틈새막이 소파 침대 가림막"},
+
+  {name:"무선 동작감지 센서등", cat:"생활 편의", hook:"깜깜한 현관, 붙이면 알아서 켜져요", img:"img/sensor-light.jpg", url:"https://link.coupang.com/a/iXGzL5jm9I", date:"2026-11-25", tags:"센서등 현관 조명 무선 충전"},
+  {name:"루노비전", cat:"생활 편의", hook:"모니터 오래 보는 날 챙겨 먹는 것", img:"img/lunovision.jpg", url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23", tags:"루노비전 눈 영양"},
+
+  {name:"레더 토트백", cat:"패션·잡화", hook:"반듯하게 각 잡힌 가죽 가방", img:"img/tote.jpg", url:"https://link.coupang.com/a/i8OmdaqL7c", date:"2026-12-02", tags:"에르메스 버킨 가방 토트백 가죽 퀄팩"},
+  {name:"프리미엄 가죽 벨트", cat:"패션·잡화", hook:"어디에나 어울리는 기본 가죽 벨트", img:"img/gucci-belt.jpg", url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01", tags:"구찌 벨트 가죽 남자"},
+  {name:"하드 캐리어", cat:"패션·잡화", hook:"트렁크처럼 튼튼한 여행 가방", img:"img/carrier.jpg", url:"https://link.coupang.com/a/i52q08UQgu", date:"2026-11-30", tags:"루이비통 캐리어 여행 가방 트렁크"},
+
+  {name:"변색 없는 데일리 목걸이", cat:"선물하기 좋은 것", hook:"매일 해도 변색 걱정 없는 목걸이", img:"img/necklace.jpg", url:"https://link.coupang.com/a/iUJyL4ruW4", date:"2026-11-24", tags:"목걸이 다이아 써지컬 네잎클로버 선물"},
+  {name:"글렌캐런 위스키잔 2개", cat:"선물하기 좋은 것", hook:"위스키 좋아하는 사람에게 딱", img:"img/whisky-glass.jpg", url:"https://link.coupang.com/a/iL4kCiSUi4", date:"2026-11-21", tags:"위스키 잔 글렌캐런 셰리캐스크 맥캘란 선물"},
 ];
 
 const grid = document.getElementById('grid');
@@ -120,7 +139,7 @@ const q = document.getElementById('q');
 const empty = document.getElementById('empty');
 let cat = '전체';
 
-const cats = ['전체', ...new Set(PRODUCTS.map(p => p.cat))];
+const cats = ['전체', ...SECTIONS.map(s => s.cat).filter(c => PRODUCTS.some(p => p.cat === c))];
 cats.forEach(c => {
   const b = document.createElement('button');
   b.className = 'chip'; b.textContent = c;
@@ -131,23 +150,29 @@ cats.forEach(c => {
 
 const isNew = d => (Date.now() - new Date(d + 'T00:00:00+09:00')) < 14 * 864e5;
 const esc = s => s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-
-function render(){
-  const term = q.value.trim().toLowerCase();
-  const list = PRODUCTS.filter(p =>
-    (cat === '전체' || p.cat === cat) &&
-    (!term || (p.name + ' ' + p.tags + ' ' + p.hook).toLowerCase().includes(term)));
-  grid.innerHTML = list.map(p => `
+const card = p => `
     <a class="card" href="${p.url}" target="_blank" rel="sponsored noopener">
       <div class="thumb">${isNew(p.date) ? '<span class="new">NEW</span>' : ''}<img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div>
       <div class="body">
-        <span class="cat">${esc(p.cat)}</span>
         <span class="name">${esc(p.name)}</span>
         <span class="hook">${esc(p.hook)}</span>
         <span class="buy">쿠팡에서 보기</span>
       </div>
-    </a>`).join('');
-  empty.style.display = list.length ? 'none' : 'block';
+    </a>`;
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  const match = p => !term || (p.name + ' ' + p.tags + ' ' + p.hook + ' ' + p.cat).toLowerCase().includes(term);
+  let html = '', total = 0;
+  for (const s of SECTIONS) {
+    if (cat !== '전체' && cat !== s.cat) continue;
+    const items = PRODUCTS.filter(p => p.cat === s.cat && match(p)).sort((a, b) => b.date.localeCompare(a.date));
+    if (!items.length) continue;
+    total += items.length;
+    html += `<section class="sec"><div class="sec-head"><h2>${esc(s.cat)}</h2><span>${esc(s.desc)}</span></div><div class="grid">${items.map(card).join('')}</div></section>`;
+  }
+  grid.innerHTML = html;
+  empty.style.display = total ? 'none' : 'block';
 }
 q.addEventListener('input', render);
 render();
