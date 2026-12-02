@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>구매 링크 모음</title>
-<meta name="description" content="영상에서 소개한 제품을 한 곳에 모았어요.">
-<meta property="og:title" content="구매 링크 모음">
-<meta property="og:description" content="영상에서 소개한 제품을 한 곳에 모았어요.">
+<title>돈 아깝지 않은 것만 · 구매 링크</title>
+<meta name="description" content="후기까지 따져 보고 고른 가성비템 모음">
+<meta property="og:title" content="돈 아깝지 않은 것만 · 구매 링크">
+<meta property="og:description" content="후기까지 따져 보고 고른 가성비템 모음">
 <meta property="og:image" content="img/partition-heater.jpg">
 <style>
   :root{
@@ -81,8 +81,8 @@
 <div class="wrap">
   <header>
     <div class="logo">PICK</div>
-    <h1>구매 링크 모음</h1>
-    <p class="lead">채널 영상에서 소개한 제품을 모았어요</p>
+    <h1>돈 아깝지 않은 것만 골라요</h1>
+    <p class="lead">후기까지 따져 보고 고른 가성비템 모음</p>
   </header>
 
   <div class="notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
@@ -101,12 +101,10 @@
 <script>
 /* ───────── 묶음 순서 (위에서부터 보이는 순서) ───────── */
 const SECTIONS = [
-  {cat:"겨울 준비",       desc:"추위 오기 전에 미리"},
-  {cat:"청소·정리",       desc:"허리 덜 숙이고, 덜 치우게"},
-  {cat:"옷 관리",         desc:"세탁소 안 가고 집에서"},
-  {cat:"생활 편의",       desc:"작은데 매일 쓰는 것"},
-  {cat:"패션·잡화",       desc:"명품 이야기에서 고른 데일리템"},
-  {cat:"선물하기 좋은 것", desc:"받는 사람이 좋아하는 것"},
+  {cat:"겨울 준비",           desc:"난방비 아끼면서 따뜻하게"},
+  {cat:"집안일 줄여 주는 것", desc:"청소·빨래·정리 시간 반으로"},
+  {cat:"매일 쓰는 작은 것",   desc:"작은데 없으면 아쉬운 것"},
+  {cat:"명품 대신 이걸로",    desc:"그 느낌은 살리고 가격은 부담 없이"},
 ];
 
 /* ───────── 상품 목록: cat 은 위 묶음 이름 중 하나 ─────────
@@ -115,22 +113,22 @@ const PRODUCTS = [
   {name:"접이식 파티션 히터", cat:"겨울 준비", hook:"책상 밑 시린 발, 세 방향에서 감싸 줘요", img:"img/partition-heater.jpg", url:"https://link.coupang.com/a/iXGB3zuUVw", date:"2026-11-25", tags:"히터 발난로 사무실 책상"},
   {name:"신발건조기", cat:"겨울 준비", hook:"젖은 운동화, 거꾸로 꽂아 말려요", img:"img/shoe-dryer.jpg", url:"https://link.coupang.com/a/iPNPQdqnkW", date:"2026-11-20", tags:"신발 운동화 건조 부츠"},
 
-  {name:"클린밀 원터치 밀대", cat:"청소·정리", hook:"집에 있는 걸레 그대로 붙여 써요", img:"img/mop.jpg", url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26", tags:"밀대 걸레 물걸레 청소포"},
-  {name:"투명 틈새막이 6P", cat:"청소·정리", hook:"소파·침대 밑으로 굴러가는 것 막아요", img:"img/gap-cover.jpg", url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22", tags:"틈새막이 소파 침대 가림막"},
-  {name:"릴와이어 수건걸이", cat:"청소·정리", hook:"당기면 쭉, 놓으면 쏙 감겨요", img:"img/reel-towel.jpg", url:"https://link.coupang.com/a/ip5pb9MWJg", date:"2026-11-05", tags:"수건걸이 주방 행주 욕실"},
+  {name:"클린밀 원터치 밀대", cat:"집안일 줄여 주는 것", hook:"집에 있는 걸레 그대로 붙여 써요", img:"img/mop.jpg", url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26", tags:"밀대 걸레 물걸레 청소포"},
+  {name:"투명 틈새막이 6P", cat:"집안일 줄여 주는 것", hook:"소파·침대 밑으로 굴러가는 것 막아요", img:"img/gap-cover.jpg", url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22", tags:"틈새막이 소파 침대 가림막"},
+  {name:"릴와이어 수건걸이", cat:"집안일 줄여 주는 것", hook:"당기면 쭉, 놓으면 쏙 감겨요", img:"img/reel-towel.jpg", url:"https://link.coupang.com/a/ip5pb9MWJg", date:"2026-11-05", tags:"수건걸이 주방 행주 욕실"},
 
-  {name:"핸디 스팀다리미", cat:"옷 관리", hook:"다림판 없이 옷걸이에 건 채로 펴요", img:"img/steam-iron.jpg", url:"https://link.coupang.com/a/iBJisok2we", date:"2026-11-12", tags:"다리미 스팀 셔츠 구김"},
-  {name:"충전식 보풀제거기", cat:"옷 관리", hook:"보풀 일어난 니트, 버리지 마세요", img:"img/lint-remover.jpg", url:"https://link.coupang.com/a/iwY2jRNDc4", date:"2026-11-09", tags:"보풀 니트 코트 제거기"},
+  {name:"핸디 스팀다리미", cat:"집안일 줄여 주는 것", hook:"다림판 없이 옷걸이에 건 채로 펴요", img:"img/steam-iron.jpg", url:"https://link.coupang.com/a/iBJisok2we", date:"2026-11-12", tags:"다리미 스팀 셔츠 구김"},
+  {name:"충전식 보풀제거기", cat:"집안일 줄여 주는 것", hook:"보풀 일어난 니트, 버리지 마세요", img:"img/lint-remover.jpg", url:"https://link.coupang.com/a/iwY2jRNDc4", date:"2026-11-09", tags:"보풀 니트 코트 제거기"},
 
-  {name:"무선 동작감지 센서등", cat:"생활 편의", hook:"깜깜한 현관, 붙이면 알아서 켜져요", img:"img/sensor-light.jpg", url:"https://link.coupang.com/a/iXGzL5jm9I", date:"2026-11-25", tags:"센서등 현관 조명 무선 충전"},
-  {name:"루노비전", cat:"생활 편의", hook:"모니터 오래 보는 날 챙겨 먹는 것", img:"img/lunovision.jpg", url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23", tags:"루노비전 눈 영양"},
+  {name:"무선 동작감지 센서등", cat:"매일 쓰는 작은 것", hook:"깜깜한 현관, 붙이면 알아서 켜져요", img:"img/sensor-light.jpg", url:"https://link.coupang.com/a/iXGzL5jm9I", date:"2026-11-25", tags:"센서등 현관 조명 무선 충전"},
+  {name:"루노비전", cat:"매일 쓰는 작은 것", hook:"모니터 오래 보는 날 챙겨 먹는 것", img:"img/lunovision.jpg", url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23", tags:"루노비전 눈 영양"},
 
-  {name:"레더 토트백", cat:"패션·잡화", hook:"반듯하게 각 잡힌 가죽 가방", img:"img/tote.jpg", url:"https://link.coupang.com/a/i8OmdaqL7c", date:"2026-12-02", tags:"에르메스 버킨 가방 토트백 가죽 퀄팩"},
-  {name:"프리미엄 가죽 벨트", cat:"패션·잡화", hook:"어디에나 어울리는 기본 가죽 벨트", img:"img/gucci-belt.jpg", url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01", tags:"구찌 벨트 가죽 남자"},
-  {name:"하드 캐리어", cat:"패션·잡화", hook:"트렁크처럼 튼튼한 여행 가방", img:"img/carrier.jpg", url:"https://link.coupang.com/a/i52q08UQgu", date:"2026-11-30", tags:"루이비통 캐리어 여행 가방 트렁크"},
+  {name:"레더 토트백", cat:"명품 대신 이걸로", hook:"각 잡힌 가죽 토트백, 가격은 가볍게", img:"img/tote.jpg", url:"https://link.coupang.com/a/i8OmdaqL7c", date:"2026-12-02", tags:"에르메스 버킨 가방 토트백 가죽 퀄팩"},
+  {name:"프리미엄 가죽 벨트", cat:"명품 대신 이걸로", hook:"정장에도 청바지에도 어울리는 가죽 벨트", img:"img/gucci-belt.jpg", url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01", tags:"구찌 벨트 가죽 남자"},
+  {name:"하드 캐리어", cat:"명품 대신 이걸로", hook:"트렁크처럼 단단한 하드 캐리어", img:"img/carrier.jpg", url:"https://link.coupang.com/a/i52q08UQgu", date:"2026-11-30", tags:"루이비통 캐리어 여행 가방 트렁크"},
 
-  {name:"변색 없는 데일리 목걸이", cat:"선물하기 좋은 것", hook:"매일 해도 변색 걱정 없는 목걸이", img:"img/necklace.jpg", url:"https://link.coupang.com/a/iUJyL4ruW4", date:"2026-11-24", tags:"목걸이 다이아 써지컬 네잎클로버 선물"},
-  {name:"글렌캐런 위스키잔 2개", cat:"선물하기 좋은 것", hook:"위스키 좋아하는 사람에게 딱", img:"img/whisky-glass.jpg", url:"https://link.coupang.com/a/iL4kCiSUi4", date:"2026-11-21", tags:"위스키 잔 글렌캐런 셰리캐스크 맥캘란 선물"},
+  {name:"변색 없는 데일리 목걸이", cat:"명품 대신 이걸로", hook:"반짝임은 그대로, 변색 걱정 없는 목걸이", img:"img/necklace.jpg", url:"https://link.coupang.com/a/iUJyL4ruW4", date:"2026-11-24", tags:"목걸이 다이아 써지컬 네잎클로버 선물"},
+  {name:"글렌캐런 위스키잔 2개", cat:"명품 대신 이걸로", hook:"집에서도 바처럼, 위스키 전용잔", img:"img/whisky-glass.jpg", url:"https://link.coupang.com/a/iL4kCiSUi4", date:"2026-11-21", tags:"위스키 잔 글렌캐런 셰리캐스크 맥캘란 선물"},
 ];
 
 const grid = document.getElementById('grid');
