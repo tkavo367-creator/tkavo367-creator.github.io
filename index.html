@@ -3,177 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>돈 아깝지 않은 것만 · 구매 링크</title>
-<meta name="description" content="후기까지 따져 보고 고른 가성비템 모음">
-<meta property="og:title" content="돈 아깝지 않은 것만 · 구매 링크">
-<meta property="og:description" content="후기까지 따져 보고 고른 가성비템 모음">
-<meta property="og:image" content="img/partition-heater.jpg">
+<title>SSONDA · 돈 아깝지 않은 것만</title>
+<meta name="description" content="쏜다가 후기까지 따져 보고 고른 물건들">
+<meta property="og:title" content="SSONDA · 돈 아깝지 않은 것만">
+<meta property="og:description" content="쏜다가 후기까지 따져 보고 고른 물건들">
+<meta property="og:image" content="img/tote.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
   :root{
-    --bg:#faf7f2; --card:#fff; --ink:#1f1b16; --sub:#6f665c; --line:#ece5da;
-    --accent:#e8562a; --accent-ink:#fff; --chip:#f1ebe2;
+    --paper:#f6f3ee; --ink:#1c1a17; --sub:#7a736a; --line:#e2ddd4; --tile:#ece7df;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
   body{
-    background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
-    line-height:1.45; -webkit-font-smoothing:antialiased;
+    background:var(--paper); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
   }
-  .wrap{max-width:720px; margin:0 auto; padding:28px 16px 48px}
-  header{text-align:center; margin-bottom:18px}
-  .logo{
-    width:64px;height:64px;border-radius:50%;margin:0 auto 10px;
-    background:var(--accent);color:var(--accent-ink);
-    display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:22px;letter-spacing:-1px;
-  }
-  h1{font-size:21px;margin:0 0 4px;letter-spacing:-.4px}
-  .lead{color:var(--sub);font-size:14px;margin:0}
-  .notice{
-    font-size:12px;color:var(--sub);background:var(--chip);
-    border-radius:10px;padding:9px 12px;margin:16px 0 14px;text-align:center;
-  }
-  .search{
-    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;
-    font-size:15px;background:var(--card);color:var(--ink);outline:none;
-  }
-  .search:focus{border-color:var(--accent)}
-  .chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
-  .chip{
-    flex:none;border:0;border-radius:999px;padding:8px 14px;font-size:14px;
-    background:var(--chip);color:var(--ink);cursor:pointer;font-family:inherit;
-  }
-  .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
-  .sec{margin-top:26px}
-  .sec-head{display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
-  .sec-head h2{font-size:17px;margin:0;letter-spacing:-.3px}
-  .sec-head span{font-size:12.5px;color:var(--sub)}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
-  @media (min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
-    display:flex;flex-direction:column;text-decoration:none;color:inherit;
-    transition:transform .12s ease, box-shadow .12s ease;
-  }
-  .card:active{transform:scale(.98)}
-  @media (hover:hover){.card:hover{box-shadow:0 6px 18px rgba(0,0,0,.08);transform:translateY(-2px)}}
-  .thumb{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;position:relative}
-  .thumb img{width:100%;height:100%;object-fit:contain}
-  .new{
-    position:absolute;top:8px;left:8px;background:var(--accent);color:#fff;
-    font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;
-  }
-  .body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-  .cat{font-size:11px;color:var(--accent);font-weight:700}
-  .name{font-size:14px;font-weight:700;letter-spacing:-.3px}
-  .hook{font-size:12.5px;color:var(--sub);flex:1}
-  .buy{
-    margin-top:8px;text-align:center;background:var(--accent);color:var(--accent-ink);
-    border-radius:9px;padding:8px 0;font-size:13px;font-weight:700;
-  }
-  .empty{text-align:center;color:var(--sub);padding:40px 0;display:none}
-  footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--sub)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+  header{padding:44px 0 30px;text-align:center;border-bottom:1px solid var(--line)}
+  .mark{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:38px;letter-spacing:.32em;margin:0 0 0 .32em;line-height:1}
+  .mark-sub{font-size:11px;letter-spacing:.42em;color:var(--sub);margin-top:10px;padding-left:.42em}
+  .motto{font-family:"Gowun Batang",serif;font-size:22px;margin:30px 0 6px;letter-spacing:-.2px}
+  .motto-sub{font-size:13px;color:var(--sub);margin:0}
+
+  nav{position:sticky;top:0;z-index:5;background:rgba(246,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .tabs{display:flex;justify-content:center;gap:4px;padding:12px 0;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;border:0;background:none;font:inherit;cursor:pointer;color:var(--sub);font-size:12px;letter-spacing:.18em;padding:6px 12px;border-bottom:1px solid transparent}
+  .tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+
+  .col{padding:40px 0 8px}
+  .col-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;gap:12px}
+  .col-name{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:500;font-style:italic;letter-spacing:.04em;margin:0}
+  .col-desc{font-size:12.5px;color:var(--sub)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 16px}
+  @media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  .item{display:block}
+  .ph{position:relative;aspect-ratio:4/5;background:var(--tile);overflow:hidden}
+  .ph img{position:absolute;left:10%;top:13%;width:80%;height:74%;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s ease}
+  .ph.cover img{left:0;top:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+  .ph.cover .no,.ph.cover .new{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+  @media (hover:hover){.item:hover .ph img{transform:scale(1.04)}}
+  .no{position:absolute;top:10px;left:12px;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.06em;color:var(--sub)}
+  .new{position:absolute;top:12px;right:12px;font-size:9.5px;letter-spacing:.2em}
+  .meta{padding-top:12px}
+  .name{font-size:14px;font-weight:600;letter-spacing:-.2px}
+  .line{font-size:12.5px;color:var(--sub);margin-top:2px}
+  .buy{display:inline-block;margin-top:9px;font-size:11px;letter-spacing:.16em;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+  footer{margin:56px 0 0;padding:28px 0 44px;border-top:1px solid var(--line);text-align:center;font-size:11px;color:var(--sub);line-height:1.8}
+  footer .mark{font-size:16px;color:var(--ink);margin-bottom:10px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo">PICK</div>
-    <h1>돈 아깝지 않은 것만 골라요</h1>
-    <p class="lead">후기까지 따져 보고 고른 가성비템 모음</p>
-  </header>
+<header>
+  <div class="wrap">
+    <h1 class="mark">SSONDA</h1>
+    <div class="mark-sub">SELECT · 쏜다</div>
+    <p class="motto">돈 아깝지 않은 것만</p>
+    <p class="motto-sub">후기까지 따져 보고 고른 물건들</p>
+  </div>
+</header>
 
-  <div class="notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+<nav><div class="wrap"><div class="tabs" id="tabs"></div></div></nav>
 
-  <input class="search" id="q" type="search" placeholder="제품 이름으로 찾기 (예: 다리미)" autocomplete="off">
-  <div class="chips" id="chips"></div>
-  <div id="grid"></div>
-  <p class="empty" id="empty">찾는 제품이 없어요. 다른 말로 검색해 보세요.</p>
+<main class="wrap" id="main"></main>
 
-  <footer>
-    가격과 할인은 수시로 바뀌니 링크에서 확인해 주세요.<br>
-    제품 사진은 판매 페이지 이미지입니다.
-  </footer>
-</div>
+<footer>
+  <div class="wrap">
+    <div class="mark">SSONDA</div>
+    이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+    가격과 할인은 수시로 바뀌니 링크에서 확인해 주세요. 제품 사진은 판매 페이지 이미지입니다.
+  </div>
+</footer>
 
 <script>
-/* ───────── 묶음 순서 (위에서부터 보이는 순서) ───────── */
-const SECTIONS = [
-  {cat:"겨울 준비",           desc:"난방비 아끼면서 따뜻하게"},
-  {cat:"집안일 줄여 주는 것", desc:"청소·빨래·정리 시간 반으로"},
-  {cat:"매일 쓰는 작은 것",   desc:"작은데 없으면 아쉬운 것"},
-  {cat:"명품 대신 이걸로",    desc:"그 느낌은 살리고 가격은 부담 없이"},
+/* ───────── 컬렉션 (보이는 순서) ───────── */
+const COLLECTIONS = [
+  {key:"living", name:"Living", ko:"집이 편해지는 것"},
+  {key:"care",   name:"Care",   ko:"옷과 집을 돌보는 것"},
+  {key:"style",  name:"Style",  ko:"명품 대신, 이걸로"},
 ];
 
-/* ───────── 상품 목록: cat 은 위 묶음 이름 중 하나 ─────────
-   date: 영상 올린 날 (최근 14일 안이면 NEW 표시, 묶음 안에서 최신순) */
+/* ───────── 상품: no 는 영상·릴스에서 부르는 번호 (새 상품은 다음 번호, 바꾸지 않기) ─────────
+   date 가 최근 14일 안이면 NEW 표시 */
 const PRODUCTS = [
-  {name:"접이식 파티션 히터", cat:"겨울 준비", hook:"책상 밑 시린 발, 세 방향에서 감싸 줘요", img:"img/partition-heater.jpg", url:"https://link.coupang.com/a/iXGB3zuUVw", date:"2026-11-25", tags:"히터 발난로 사무실 책상"},
-  {name:"신발건조기", cat:"겨울 준비", hook:"젖은 운동화, 거꾸로 꽂아 말려요", img:"img/shoe-dryer.jpg", url:"https://link.coupang.com/a/iPNPQdqnkW", date:"2026-11-20", tags:"신발 운동화 건조 부츠"},
-
-  {name:"클린밀 원터치 밀대", cat:"집안일 줄여 주는 것", hook:"집에 있는 걸레 그대로 붙여 써요", img:"img/mop.jpg", url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26", tags:"밀대 걸레 물걸레 청소포"},
-  {name:"투명 틈새막이 6P", cat:"집안일 줄여 주는 것", hook:"소파·침대 밑으로 굴러가는 것 막아요", img:"img/gap-cover.jpg", url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22", tags:"틈새막이 소파 침대 가림막"},
-  {name:"릴와이어 수건걸이", cat:"집안일 줄여 주는 것", hook:"당기면 쭉, 놓으면 쏙 감겨요", img:"img/reel-towel.jpg", url:"https://link.coupang.com/a/ip5pb9MWJg", date:"2026-11-05", tags:"수건걸이 주방 행주 욕실"},
-
-  {name:"핸디 스팀다리미", cat:"집안일 줄여 주는 것", hook:"다림판 없이 옷걸이에 건 채로 펴요", img:"img/steam-iron.jpg", url:"https://link.coupang.com/a/iBJisok2we", date:"2026-11-12", tags:"다리미 스팀 셔츠 구김"},
-  {name:"충전식 보풀제거기", cat:"집안일 줄여 주는 것", hook:"보풀 일어난 니트, 버리지 마세요", img:"img/lint-remover.jpg", url:"https://link.coupang.com/a/iwY2jRNDc4", date:"2026-11-09", tags:"보풀 니트 코트 제거기"},
-
-  {name:"무선 동작감지 센서등", cat:"매일 쓰는 작은 것", hook:"깜깜한 현관, 붙이면 알아서 켜져요", img:"img/sensor-light.jpg", url:"https://link.coupang.com/a/iXGzL5jm9I", date:"2026-11-25", tags:"센서등 현관 조명 무선 충전"},
-  {name:"루노비전", cat:"매일 쓰는 작은 것", hook:"모니터 오래 보는 날 챙겨 먹는 것", img:"img/lunovision.jpg", url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23", tags:"루노비전 눈 영양"},
-
-  {name:"클래식 메탈 손목시계", cat:"명품 대신 이걸로", hook:"큼직한 숫자, 군더더기 없는 메탈 정장 시계", img:"img/watch.jpg", url:"https://link.coupang.com/a/i9wJ9y1YUC", date:"2026-12-02", tags:"파텍필립 시계 손목시계 메탈 카시오 남자"},
-  {name:"레더 토트백", cat:"명품 대신 이걸로", hook:"각 잡힌 가죽 토트백, 가격은 가볍게", img:"img/tote.jpg", url:"https://link.coupang.com/a/i8OmdaqL7c", date:"2026-12-02", tags:"에르메스 버킨 가방 토트백 가죽 퀄팩"},
-  {name:"프리미엄 가죽 벨트", cat:"명품 대신 이걸로", hook:"정장에도 청바지에도 어울리는 가죽 벨트", img:"img/gucci-belt.jpg", url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01", tags:"구찌 벨트 가죽 남자"},
-  {name:"하드 캐리어", cat:"명품 대신 이걸로", hook:"트렁크처럼 단단한 하드 캐리어", img:"img/carrier.jpg", url:"https://link.coupang.com/a/i52q08UQgu", date:"2026-11-30", tags:"루이비통 캐리어 여행 가방 트렁크"},
-
-  {name:"변색 없는 데일리 목걸이", cat:"명품 대신 이걸로", hook:"반짝임은 그대로, 변색 걱정 없는 목걸이", img:"img/necklace.jpg", url:"https://link.coupang.com/a/iUJyL4ruW4", date:"2026-11-24", tags:"목걸이 다이아 써지컬 네잎클로버 선물"},
-  {name:"글렌캐런 위스키잔 2개", cat:"명품 대신 이걸로", hook:"집에서도 바처럼, 위스키 전용잔", img:"img/whisky-glass.jpg", url:"https://link.coupang.com/a/iL4kCiSUi4", date:"2026-11-21", tags:"위스키 잔 글렌캐런 셰리캐스크 맥캘란 선물"},
+  {no:1,  col:"living", name:"투명 틈새막이",       line:"소파·침대 밑을 깔끔하게",     img:"img/gap-cover.jpg",        url:"https://link.coupang.com/a/hNMLw7futo", date:"2026-10-22"},
+  {no:2,  col:"care",   name:"루노비전",            line:"화면 오래 보는 날의 습관",     img:"img/lunovision.jpg",       url:"https://link.coupang.com/a/h4RfpjfM6u", date:"2026-10-23"},
+  {no:3,  col:"care",   name:"원터치 밀대",          line:"쓰던 걸레를 그대로",          img:"img/mop.jpg",              url:"https://link.coupang.com/a/h9MDek0xKS", date:"2026-10-26"},
+  {no:4,  col:"living", name:"릴와이어 수건걸이",     line:"당기면 나오고, 놓으면 감기는", img:"img/reel-towel.jpg",       url:"https://link.coupang.com/a/ip5pb9MWJg", date:"2026-11-05"},
+  {no:5,  col:"care",   name:"충전식 보풀제거기",     line:"아끼던 니트를 다시",          img:"img/lint-remover.jpg",     url:"https://link.coupang.com/a/iwY2jRNDc4", date:"2026-11-09"},
+  {no:6,  col:"care",   name:"핸디 스팀다리미",       line:"옷걸이에 건 채로 반듯하게",    img:"img/steam-iron.jpg",       url:"https://link.coupang.com/a/iBJisok2we", date:"2026-11-12"},
+  {no:7,  col:"living", name:"신발건조기",           line:"젖은 운동화를 하룻밤에",       img:"img/shoe-dryer.jpg",       url:"https://link.coupang.com/a/iPNPQdqnkW", date:"2026-11-20"},
+  {no:8,  col:"style",  name:"위스키 전용잔 2P",      line:"집에서도 바처럼",             img:"img/whisky-glass.jpg",     url:"https://link.coupang.com/a/iL4kCiSUi4", date:"2026-11-21"},
+  {no:9,  col:"style",  name:"데일리 목걸이",         line:"변색 걱정 없는 반짝임",        img:"img/necklace.jpg", cover:true,         url:"https://link.coupang.com/a/iUJyL4ruW4", date:"2026-11-24"},
+  {no:10, col:"living", name:"무선 센서등",           line:"어두운 현관을 알아서",         img:"img/sensor-light.jpg", cover:true,     url:"https://link.coupang.com/a/iXGzL5jm9I", date:"2026-11-25"},
+  {no:11, col:"living", name:"접이식 파티션 히터",     line:"내 자리만 따뜻하게",          img:"img/partition-heater.jpg", url:"https://link.coupang.com/a/iXGB3zuUVw", date:"2026-11-25"},
+  {no:12, col:"style",  name:"하드 캐리어",           line:"트렁크처럼 단단하게",          img:"img/carrier.jpg",          url:"https://link.coupang.com/a/i52q08UQgu", date:"2026-11-30"},
+  {no:13, col:"style",  name:"가죽 벨트",             line:"어디에나 어울리는 기본",        img:"img/gucci-belt.jpg",       url:"https://link.coupang.com/a/i7thDb7Sb6", date:"2026-12-01"},
+  {no:14, col:"style",  name:"레더 토트백",           line:"각 잡힌 가죽, 가벼운 가격",     img:"img/tote.jpg",             url:"https://link.coupang.com/a/i8OmdaqL7c", date:"2026-12-02"},
+  {no:15, col:"style",  name:"클래식 메탈 시계",       line:"큼직한 숫자, 군더더기 없이",    img:"img/watch.jpg",            url:"https://link.coupang.com/a/i9wJ9y1YUC", date:"2026-12-02"},
 ];
 
-const grid = document.getElementById('grid');
-const chipsEl = document.getElementById('chips');
-const q = document.getElementById('q');
-const empty = document.getElementById('empty');
-let cat = '전체';
+const tabsEl = document.getElementById('tabs');
+const main = document.getElementById('main');
+let current = 'all';
 
-const cats = ['전체', ...SECTIONS.map(s => s.cat).filter(c => PRODUCTS.some(p => p.cat === c))];
-cats.forEach(c => {
+const tabs = [{key:'all', name:'ALL'}, ...COLLECTIONS.map(c => ({key:c.key, name:c.name.toUpperCase()}))];
+tabs.forEach(t => {
   const b = document.createElement('button');
-  b.className = 'chip'; b.textContent = c;
-  b.setAttribute('aria-pressed', c === cat);
-  b.onclick = () => { cat = c; [...chipsEl.children].forEach(x => x.setAttribute('aria-pressed', x === b)); render(); };
-  chipsEl.appendChild(b);
+  b.className = 'tab'; b.textContent = t.name; b.setAttribute('aria-pressed', t.key === current);
+  b.onclick = () => { current = t.key; [...tabsEl.children].forEach(x => x.setAttribute('aria-pressed', x === b)); render(); };
+  tabsEl.appendChild(b);
 });
 
 const isNew = d => (Date.now() - new Date(d + 'T00:00:00+09:00')) < 14 * 864e5;
 const esc = s => s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-const card = p => `
-    <a class="card" href="${p.url}" target="_blank" rel="sponsored noopener">
-      <div class="thumb">${isNew(p.date) ? '<span class="new">NEW</span>' : ''}<img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div>
-      <div class="body">
-        <span class="name">${esc(p.name)}</span>
-        <span class="hook">${esc(p.hook)}</span>
-        <span class="buy">쿠팡에서 보기</span>
-      </div>
-    </a>`;
+const pad = n => String(n).padStart(2, '0');
 
 function render(){
-  const term = q.value.trim().toLowerCase();
-  const match = p => !term || (p.name + ' ' + p.tags + ' ' + p.hook + ' ' + p.cat).toLowerCase().includes(term);
-  let html = '', total = 0;
-  for (const s of SECTIONS) {
-    if (cat !== '전체' && cat !== s.cat) continue;
-    const items = PRODUCTS.filter(p => p.cat === s.cat && match(p)).sort((a, b) => b.date.localeCompare(a.date));
-    if (!items.length) continue;
-    total += items.length;
-    html += `<section class="sec"><div class="sec-head"><h2>${esc(s.cat)}</h2><span>${esc(s.desc)}</span></div><div class="grid">${items.map(card).join('')}</div></section>`;
-  }
-  grid.innerHTML = html;
-  empty.style.display = total ? 'none' : 'block';
+  main.innerHTML = COLLECTIONS.filter(c => current === 'all' || current === c.key).map(c => {
+    const items = PRODUCTS.filter(p => p.col === c.key).sort((a, b) => b.no - a.no);
+    if (!items.length) return '';
+    return `<section class="col">
+      <div class="col-head"><h2 class="col-name">${c.name}</h2><span class="col-desc">${esc(c.ko)}</span></div>
+      <div class="grid">${items.map(p => `
+        <a class="item" href="${p.url}" target="_blank" rel="sponsored noopener">
+          <div class="ph${p.cover ? ' cover' : ''}">
+            <span class="no">No.${pad(p.no)}</span>${isNew(p.date) ? '<span class="new">NEW</span>' : ''}
+            <img src="${p.img}" alt="${esc(p.name)}" loading="lazy">
+          </div>
+          <div class="meta">
+            <div class="name">${esc(p.name)}</div>
+            <div class="line">${esc(p.line)}</div>
+            <span class="buy">SHOP NOW</span>
+          </div>
+        </a>`).join('')}</div>
+    </section>`;
+  }).join('');
 }
-q.addEventListener('input', render);
 render();
 </script>
 </body>
